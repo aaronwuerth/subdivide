@@ -83,17 +83,17 @@ fn save_mesh(output_path: &PathBuf, sampling_distance: f64, mesh: &Mesh) {
     let mut vertex_element = ply::ElementDef::new("vertex".to_string());
     let p = ply::PropertyDef::new(
         "x".to_string(),
-        ply::PropertyType::Scalar(ply::ScalarType::Float),
+        ply::PropertyType::Scalar(ply::ScalarType::Double),
     );
     vertex_element.properties.add(p);
     let p = ply::PropertyDef::new(
         "y".to_string(),
-        ply::PropertyType::Scalar(ply::ScalarType::Float),
+        ply::PropertyType::Scalar(ply::ScalarType::Double),
     );
     vertex_element.properties.add(p);
     let p = ply::PropertyDef::new(
         "z".to_string(),
-        ply::PropertyType::Scalar(ply::ScalarType::Float),
+        ply::PropertyType::Scalar(ply::ScalarType::Double),
     );
     vertex_element.properties.add(p);
     ply.header.elements.add(vertex_element);
@@ -124,9 +124,9 @@ fn save_mesh(output_path: &PathBuf, sampling_distance: f64, mesh: &Mesh) {
         .map(|vertex| {
             let mut v = ply::DefaultElement::new();
 
-            v.insert("x".to_string(), ply::Property::Float(vertex.x as f32));
-            v.insert("y".to_string(), ply::Property::Float(vertex.y as f32));
-            v.insert("z".to_string(), ply::Property::Float(vertex.z as f32));
+            v.insert("x".to_string(), ply::Property::Double(vertex.x));
+            v.insert("y".to_string(), ply::Property::Double(vertex.y));
+            v.insert("z".to_string(), ply::Property::Double(vertex.z));
 
             v
         })
